@@ -1,0 +1,11 @@
+torch
+torchvision
+numpy
+pandas
+pillow
+scikit-learn
+matplotlib
+tqdm
+gradio
+grad-cam
+open_clip_torch

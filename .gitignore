@@ -1,0 +1,25 @@
+# data and model files stay local (too large for git)
+data/
+checkpoints/
+*.pt
+*.pth
+*.npy
+*.tar.gz
+
+# environments and caches
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# scratch
+_to_delete/
+app/feedback/
+app/models/md_v5a.0.0.pt
+
+# large or private outputs
+results/*_predictions.csv
+submission/
+.Rhistory
+app/models/

@@ -1,0 +1,6 @@
+models/md_v5a.0.0.pt
+models/*.part
+feedback/
+.venv/
+__pycache__/
+_dbg/

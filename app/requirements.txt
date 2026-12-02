@@ -1,0 +1,6 @@
+torch
+torchvision
+megadetector==10.0.28
+huggingface_hub
+spaces
+open_clip_torch
