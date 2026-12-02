@@ -3,7 +3,7 @@
 Running record for the report and video (10 points for explaining Gen-AI use). Add a row whenever you
 use an AI tool. Keep "What I did myself" honest and specific; that column is what shows your understanding.
 
-| Date | Tool | What I asked for | What it produced | What I did myself (checked, changed, decided) |
+| Date | Ida/Claude | What I asked for | What it produced | What I did myself (checked, changed, decided) |
 |---|---|---|---|---|
 | 2026-09-24 | Ida | Brainstorm a "chihuahua vs. muffin"-style project and find public datasets | Dataset options; recommended CCT-20 over ANIMAL-10N for licensing and the seen/unseen camera split | Chose the topic; ran `check_cct_counts.py` on my laptop to confirm cat/bobcat counts |
 | 2026-09-24 | Ida | Compute feasibility for my laptop | Time estimates for an M4 MacBook Air | Supplied my hardware specs; estimates still to be confirmed by timing one epoch |
