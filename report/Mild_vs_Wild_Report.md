@@ -217,7 +217,7 @@ The failures fall into two groups: systematic errors that show up across thousan
 ![App screenshot: indoor house cat photo; top guesses raccoon 39%, bobcat 27%, bird 25%, and a Not sure note](figures/app_out_of_scope.jpg)
 *Figure 8. An indoor house cat in the deployed app: no class stands out, so the app answers "Not sure."*
 
-The safeguard does not always fire. A second indoor photo, of a black-and-white house cat on a rug, was boxed correctly (0.96) but called dog at 100%, with Grad-CAM on the coat patches rather than the face; the Chonk-O-meter rated it a "chubby dog" at 96, because it scores whatever species the classifier predicts. Softmax confidence does not reliably signal when an input falls outside the training data, so I kept these as a documented scope limit; a CLIP check for "is this a trail-camera photo?" is a natural next step.
+This safeguard only works when the model happens to be unsure. Softmax confidence does not reliably signal when an input falls outside the training data, so an unfamiliar photo can still get a confident wrong answer. I kept this as a documented scope limit; a CLIP check for "is this a trail-camera photo?" is a natural next step.
 
 **Sensitivity to low-level image statistics.** The JPEG finding in Section 3 is a robustness limit in its own right: a change invisible to a person can flip a prediction. Photos from other camera brands, with different compression and sharpening, will be affected in ways the test sets do not fully capture.
 
@@ -250,7 +250,7 @@ python app.py                            # opens at http://127.0.0.1:7860
 
 ## 8. Limitations and future work
 
-The model is trained on 10 cameras from one region and inherits their habits: one camera supplies most of its house cats, and the unseen-validation decisions rest on a single camera. The clearest next step is more cat data from more places, for example by fine-tuning on a labeled subset of ENA24 and evaluating on Felidae, which would keep a clean external test. An out-of-scope check (CLIP or an energy-based score) would let the app decline indoor and non-trail-camera photos instead of answering with 100% confidence. Burst-level prediction, which already scores higher than single frames (0.653 vs. 0.587 on the unseen test), would suit real users who upload sequences. Finally, connecting the feedback form to a private dataset (already supported in `app.py`) would let user corrections become a source of new labeled data.
+The model is trained on 10 cameras from one region and inherits their habits: one camera supplies most of its house cats, and the unseen-validation decisions rest on a single camera. The clearest next step is more cat data from more places, for example by fine-tuning on a labeled subset of ENA24 and evaluating on Felidae, which would keep a clean external test. An out-of-scope check (CLIP or an energy-based score) would let the app decline indoor and non-trail-camera photos instead of guessing. Burst-level prediction, which already scores higher than single frames (0.653 vs. 0.587 on the unseen test), would suit real users who upload sequences. Finally, connecting the feedback form to a private dataset (already supported in `app.py`) would let user corrections become a source of new labeled data.
 
 ## 9. My contribution
 
