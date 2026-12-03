@@ -212,10 +212,12 @@ The failures fall into two groups: systematic errors that show up across thousan
 ![Three Grad-CAM heatmaps: two correct bobcats and an infrared house cat misclassified as dog](figures/gradcam_examples.jpg)
 *Figure 7. Grad-CAM from the app on unseen-camera photos.*
 
-**Out-of-scope inputs get confident wrong answers.** An indoor phone photo of a black-and-white house cat on a rug was boxed correctly (MegaDetector 0.96) but classified as dog at 100%. Grad-CAM sits on the black-and-white coat patches, not the face, and the Chonk-O-meter rated it a "chubby dog" at 96, because it scores whatever species the classifier predicts. The "Not sure" message never fired because the softmax was saturated. The model was trained only on outdoor trail-camera photos, and softmax confidence does not signal when an input falls outside that world. I kept this as a documented scope limit; a CLIP check for "is this a trail-camera photo?" is a natural next step.
+**Out-of-scope inputs.** The model was trained only on outdoor trail-camera photos, and indoor phone photos show how it behaves outside that world. A fluffy house cat on a wood floor was boxed correctly (MegaDetector 0.87), but the classifier spread its probability across raccoon (39%), bobcat (27%) and bird (25%), and the Grad-CAM heat fell beside the cat rather than on it. Because the top probability was below 60%, the app showed its "Not sure" note instead of a confident label, which is the behavior I want for an unfamiliar photo.
 
-![App screenshot: indoor house cat photo misclassified as dog at 100 percent](figures/app_out_of_scope.jpg)
-*Figure 8. The out-of-scope example in the deployed app, with the user correcting the label through the feedback form.*
+![App screenshot: indoor house cat photo; top guesses raccoon 39%, bobcat 27%, bird 25%, and a Not sure note](figures/app_out_of_scope.jpg)
+*Figure 8. An indoor house cat in the deployed app: no class stands out, so the app answers "Not sure."*
+
+The safeguard does not always fire. A second indoor photo, of a black-and-white house cat on a rug, was boxed correctly (0.96) but called dog at 100%, with Grad-CAM on the coat patches rather than the face; the Chonk-O-meter rated it a "chubby dog" at 96, because it scores whatever species the classifier predicts. Softmax confidence does not reliably signal when an input falls outside the training data, so I kept these as a documented scope limit; a CLIP check for "is this a trail-camera photo?" is a natural next step.
 
 **Sensitivity to low-level image statistics.** The JPEG finding in Section 3 is a robustness limit in its own right: a change invisible to a person can flip a prediction. Photos from other camera brands, with different compression and sharpening, will be affected in ways the test sets do not fully capture.
 
