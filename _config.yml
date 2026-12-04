@@ -1,0 +1,10 @@
+title: Mild vs. Wild
+description: Telling house cats from bobcats in camera-trap photos · DS 5660 Deep Learning final project
+theme: jekyll-theme-cayman
+exclude:
+  - app/
+  - "*.py"
+  - requirements.txt
+  - results/
+  - data/
+  - checkpoints/
